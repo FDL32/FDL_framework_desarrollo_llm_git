@@ -1,0 +1,35 @@
+# data/.expected_schema.yml - Schema de validación de archivos de datos (v1.0)
+# Este archivo es OPCIONAL pero muy recomendado para proyectos que procesan datos.
+# Si existe, el gate G16 lo usará para validar tus archivos de entrada antes de ejecutar el código.
+# El LLM generará este archivo basándose en la descripción de tu proyecto.
+
+version: "1.0"
+
+archivos_esperados:
+  # Ejemplo 1: Un archivo CSV obligatorio con columnas específicas.
+  - nombre: "ventas.csv"
+    obligatorio: true
+    tipo: "csv"
+    descripcion: "Datos de ventas mensuales con la información de los productos."
+    columnas_esperadas:
+      - "fecha"
+      - "producto_id"
+      - "cantidad"
+      - "precio_unitario"
+
+  # Ejemplo 2: Un archivo de configuración JSON que es opcional.
+  - nombre: "config.json"
+    obligatorio: false
+    tipo: "json"
+    descripcion: "Configuraciones avanzadas. Si no existe, el programa usará valores por defecto."
+
+  # Ejemplo 3: Un archivo de texto simple, como un log.
+  - nombre: "access.log"
+    obligatorio: true
+    tipo: "text"
+    descripcion: "Logs de acceso del servidor web."
+
+# Reglas globales que aplican a todos los archivos.
+reglas:
+  prohibir_archivos_vacios: true
+  validar_encoding: "utf-8"

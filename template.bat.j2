@@ -1,0 +1,39 @@
+@echo off
+setlocal enabledelayedexpansion
+
+REM ====== Proyecto: <nombre_proyecto> ======
+title <nombre_proyecto> - Vibe Coding Project (Windows)
+
+REM 1) Comprobar Python
+where python >nul 2>nul
+if %errorlevel% neq 0 (
+    echo [ERROR] Python 3.10+ no encontrado. Instala desde https://www.python.org/downloads/
+    pause
+    exit /b 1
+)
+
+REM 2) Crear/activar entorno virtual
+if not exist ".venv\" (
+    echo [INFO] Creando entorno virtual .venv (solo la primera vez)...
+    python -m venv .venv
+    if %errorlevel% neq 0 (
+        echo [ERROR] No se pudo crear .venv
+        pause
+        exit /b 1
+    )
+)
+call .venv\Scripts\activate.bat
+
+REM 3) Asegurar pip actualizado e instalar dependencias
+python -m pip install -q --upgrade pip
+if exist "requirements.txt" (
+    echo [INFO] Instalando dependencias...
+    pip install -q -r requirements.txt
+)
+
+REM 4) Ejecutar la aplicación
+echo [RUN] Iniciando <nombre_proyecto>...
+python src\main.py
+
+REM Pausa si se ejecutó con doble clic
+if "%1"=="" pause

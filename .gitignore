@@ -1,0 +1,45 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+
+# Virtual environments / tooling
+.venv/
+venv/
+.env
+.env.*
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Logs & local state
+*.log
+*.tmp
+*.bak
+.last_preflight.json
+
+# IDEs / editors
+.vscode/
+.idea/
+
+# pytest / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy / type checkers
+.mypy_cache/
+.pytype/
+.pyre/
+
+# fdl / artefactos locales
+output/
+
+# OS files
+.DS_Store
+Thumbs.db

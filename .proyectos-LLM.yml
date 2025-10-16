@@ -1,0 +1,43 @@
+# --- Archivo de Estado del proyecto fdl: Framework de desarrollo con LLM (v5.2) ---
+
+# ╔══════════════════════════════════════════════════════════════════╗
+#   METADATOS DEL PROYECTO
+#   Define la identidad y propósito del repositorio.
+#   Es leído por el LLM y las herramientas de validación (preflight, debug).
+# ╚══════════════════════════════════════════════════════════════════╝
+nombre_proyecto: "proyectos-fdl-framework-desarrollo-llm"
+descripcion: "Sistema de desarrollo asistido por LLM con validación automática y protocolos robustos."
+version: "5.2.0"
+
+# ╔══════════════════════════════════════════════════════════════════╗
+#   CONFIGURACIÓN DEL SISTEMA
+#   Controla el modo de validación y la sincronización documental.
+# ╚══════════════════════════════════════════════════════════════════╝
+rigor_mode: soft           # Modos: soft (warnings), hard (errores bloqueantes)
+manual_version: "5.2"      # Versión del MANUAL_CORE.md con la que este proyecto es compatible.
+
+# ╔══════════════════════════════════════════════════════════════════╗
+#   CONFIGURACIÓN DEL COMPORTAMIENTO
+#   Controla el proceso de inicio y respuesta del sistema
+# ╚══════════════════════════════════════════════════════════════════╝
+
+llm_behavior:
+  require_handshake: true          # Obliga al LLM a emitir el header de confirmación
+  forbid_code_without_context: true # Bloquea generación de código si falta contexto
+  auto_verify_intent: true          # Activa Verificación de Comprensión por defecto
+
+# ╔══════════════════════════════════════════════════════════════════╗
+#   CONFIGURACIÓN DE NIVEL DE CONOCIMIENTO DEL USUARIO
+#   Controla el volumen de explicaciones que el sistema ofrece
+# ╚══════════════════════════════════════════════════════════════════╝
+
+usuario:
+  nivel_experiencia: "novato"   # novato | intermedio | experto
+  preferencias:
+    explicaciones_detalladas: true
+    mostrar_comandos_terminal: true
+    modo_tutorial: true
+    idioma: "es"
+    salida_preferida: "md"
+  limites:
+    autopilot_max_patches: 2

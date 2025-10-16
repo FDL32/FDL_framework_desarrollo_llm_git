@@ -1,0 +1,128 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PLAN.yml schema v5.2",
+  "type": "object",
+  "required": ["version", "nombre_proyecto", "hitos"],
+  "properties": {
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+$",
+      "description": "Versión del plan (ej: 5.2)"
+    },
+    "nombre_proyecto": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "description": "Nombre del proyecto, en minúsculas y con guiones bajos"
+    },
+    "descripcion": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 200,
+      "description": "Descripción breve del plan general del proyecto"
+    },
+    "metadatos": {
+      "type": "object",
+      "description": "Información adicional del plan (autor, fecha, notas, etc.)",
+      "properties": {
+        "owner": { "type": "string" },
+        "creado": { "type": "string" },
+        "compatibilidad": { "type": "string" },
+        "notas": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "hitos": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Lista de hitos o pasos del plan del proyecto",
+      "items": {
+        "type": "object",
+        "required": ["id", "descripcion", "estado"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^M\\d+$",
+            "description": "Identificador único del hito (ej: M1, M2...)"
+          },
+          "descripcion": {
+            "type": "string",
+            "minLength": 3,
+            "description": "Descripción general del hito"
+          },
+          "estado": {
+            "type": "string",
+            "enum": ["pending", "doing", "done"],
+            "description": "Estado del hito actual"
+          },
+          "notas": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "Notas aclaratorias o referencias relacionadas"
+          },
+          "artefactos": {
+            "type": "array",
+            "description": "Lista de archivos, funciones o comandos modificados o creados en el hito",
+            "items": {
+              "type": "object",
+              "required": ["tipo", "accion", "ruta"],
+              "properties": {
+                "tipo": {
+                  "type": "string",
+                  "enum": ["archivo", "funcion", "script", "comando"],
+                  "description": "Tipo de artefacto afectado"
+                },
+                "accion": {
+                  "type": "string",
+                  "enum": [
+                    "CREATE",
+                    "ADD",
+                    "MODIFY",
+                    "DELETE",
+                    "RENAME",
+                    "MOVE"
+                  ],
+                  "description": "Acción ejecutada sobre el artefacto"
+                },
+                "ruta": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Ruta relativa del artefacto (ej: src/main.py, docs/README.md)"
+                },
+                "especificacion": {
+                  "type": "object",
+                  "description": "Definición técnica del artefacto y su propósito",
+                  "properties": {
+                    "nombre": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "Nombre o identificador lógico del artefacto"
+                    },
+                    "entradas": {
+                      "type": "array",
+                      "items": { "type": "string" },
+                      "description": "Entradas o dependencias del artefacto"
+                    },
+                    "salidas": {
+                      "type": "array",
+                      "items": { "type": "string" },
+                      "description": "Resultados o productos generados por el artefacto"
+                    },
+                    "pruebas": {
+                      "type": "array",
+                      "items": { "type": "string" },
+                      "description": "Pruebas o comandos de validación asociados"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
